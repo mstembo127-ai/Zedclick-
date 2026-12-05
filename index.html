@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self' http://localhost:4000 http://127.0.0.1:4000 https:;" />
+  <title>Zedclick — Zambia's Biggest Digital Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brandDark: '#0b523b',
+            brandDeep: '#073b2a',
+            brandGreen: '#10b981',
+            brandYellow: '#f5b82e',
+            footerDark: '#0c131d',
+            footerCard: '#131d2b'
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+            'pulse-glow': 'pulseGlow 2.5s infinite',
+            'marquee': 'marquee 28s linear infinite',
+            'bounce-subtle': 'bounceSubtle 2s infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1.5deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.55)' },
+              '70%': { boxShadow: '0 0 0 14px rgba(37, 211, 102, 0)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            bounceSubtle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-4px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-grid-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+    }
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.5s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      40%, 100% { left: 160%; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-brandDark selection:text-white">
+
+  <!-- TOP TRUST & MOBILE MONEY BAR -->
+  <div class="bg-brandDeep text-emerald-100 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <span class="inline-flex items-center gap-1.5 font-medium">
+          <span class="w-2 h-2 rounded-full bg-brandGreen animate-ping"></span>
+          <span class="text-white font-semibold">Store Online</span>
+        </span>
+        <span class="text-white/25">|</span>
+        <span class="inline-flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-bolt text-brandYellow"></i>
+          Instant Download
+        </span>
+        <span class="hidden sm:inline text-white/25">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-mobile-screen-button text-brandGreen"></i>
+          Pay with MoMo (<strong class="text-white">*115#</strong>)
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openRequestModal()" class="hidden md:inline-flex items-center gap-1 text-brandYellow hover:underline font-semibold cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Request Any File
+        </button>
+        <a href="https://wa.me/260773589265" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white hover:text-brandYellow font-semibold transition">
+          <i class="fa-brands fa-whatsapp text-brandGreen text-sm"></i>
+          WhatsApp: 0773589265
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY GLASS HEADER -->
+  <header class="sticky top-0 z-40 glass-header border-b border-gray-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center space-x-2.5 shrink-0 group">
+        <div class="w-9 h-9 bg-gradient-to-br from-brandDark to-brandDeep group-hover:scale-105 rounded-xl flex items-center justify-center text-brandYellow font-display font-extrabold text-xl shadow-md transition">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div>
+          <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-gray-900">Zed<span class="text-brandDark">click</span></span>
+          <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-gray-400 -mt-1">Zambia's Digital Store</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-gray-600">
+        <a href="#shop" class="hover:text-brandDark transition">Shop</a>
+        <a href="#bundles" class="hover:text-brandDark transition flex items-center gap-1">
+          Deals <span class="text-[10px] bg-brandYellow/25 text-amber-800 px-1.5 py-0.5 rounded-full font-extrabold">HOT</span>
+        </a>
+        <a href="#papers" class="hover:text-brandDark transition">Past Papers</a>
+        <a href="#cv" class="hover:text-brandDark transition">CV Builder</a>
+        <a href="#web" class="hover:text-brandDark transition">Web Design</a>
+      </nav>
+
+      <div class="flex items-center space-x-2 sm:space-x-2.5">
+        <button onclick="toggleSavedDrawer(true)" aria-label="Saved Items"
+          class="relative p-2.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition cursor-pointer" title="Saved Items">
+          <i class="fa-regular fa-heart text-sm"></i>
+          <span id="savedCountBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleCart(true)" aria-label="Open Cart"
+          class="relative inline-flex items-center gap-2 bg-brandDark hover:bg-brandDeep text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart (<span id="cartCount">0</span>)</span>
+          <span class="hidden sm:inline text-emerald-200">- <span id="cartTotalHeader" class="text-white font-extrabold">K0</span></span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+          class="md:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-xl transition cursor-pointer">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-1 shadow-lg">
+      <a href="#shop" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandDark">Shop All Products</a>
+      <a href="#bundles" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandDark">Flash Bundle Deals</a>
+      <a href="#papers" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandDark">ECZ Past Papers</a>
+      <a href="#cv" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandDark">24hr CV Builder</a>
+      <a href="#web" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-emerald-50 hover:text-brandDark">Web Design Agency</a>
+      <button onclick="toggleMobileMenu(); openRequestModal();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold text-brandDark hover:bg-emerald-50 cursor-pointer">
+        + Request a Custom File
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-gradient-to-br from-brandDark via-brandDeep to-[#031c13] text-white py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden hero-grid-bg">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brandGreen/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-brandYellow/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5 backdrop-blur-sm">
+          <i class="fa-solid fa-fire text-brandYellow"></i>
+          <span>2,400+ Zambian Students, Gamers &amp; Hustlers Served</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-[1.12]">
+          Zambia's Biggest<br />
+          <span class="text-brandYellow">Digital Store</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-emerald-100/90 mb-7 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Click. Pay with Mobile Money (<strong class="text-white">*115#</strong>). Download in seconds. Games, ECZ Past Papers, Ebooks, Movies &amp; Pro Software at unbeatable ZMW prices.
+        </p>
+
+        <div class="max-w-xl mx-auto lg:mx-0 mb-4">
+          <div class="flex items-center bg-white rounded-full p-1.5 shadow-2xl ring-4 ring-white/10">
+            <i class="fa-solid fa-magnifying-glass text-gray-400 ml-4"></i>
+            <input type="text" id="searchInput" maxlength="100" oninput="searchProducts()"
+              placeholder="Search GTA 5, Call of Duty, Mortal Kombat, Grade 12 Maths..."
+              class="w-full px-3.5 py-2.5 text-sm sm:text-base text-gray-900 placeholder-gray-400 bg-transparent focus:outline-none" />
+            <button type="button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"
+              class="shimmer-btn bg-brandDark hover:bg-brandDeep text-white font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full shrink-0 transition cursor-pointer">
+              EXPLORE
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-7 text-xs">
+          <span class="text-emerald-200/75 font-medium">Popular:</span>
+          <button onclick="quickSearch('GTA 5')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">GTA 5 (K25)</button>
+          <button onclick="quickSearch('Call of Duty')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Black Ops (K25)</button>
+          <button onclick="quickSearch('Mortal Kombat')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">Mortal Kombat (K20)</button>
+          <button onclick="quickSearch('GTA 6')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">GTA VI (K40)</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 pt-4 border-t border-white/15">
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-brandYellow">60 Sec</div>
+            <div class="text-[11px] text-emerald-100/80">Delivery Speed</div>
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-white">From K10</div>
+            <div class="text-[11px] text-emerald-100/80">Lowest ZMW Prices</div>
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-brandGreen">4.9 ★</div>
+            <div class="text-[11px] text-emerald-100/80">Verified Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 hidden sm:block">
+        <div class="relative mx-auto max-w-md">
+          <div class="animate-float bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-brandYellow text-gray-900 text-[11px] font-extrabold uppercase tracking-wider">
+                #1 Best Seller
+              </span>
+              <span class="text-xs font-bold text-emerald-200"><i class="fa-solid fa-bolt text-brandYellow mr-1"></i>Instant Link</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <img src="1000017188.jpg" alt="GTA 5"
+                onerror="this.src='https://placehold.co/300x300/0b523b/ffffff?text=GTA+5'"
+                class="w-20 h-20 rounded-2xl object-cover border border-white/20 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <h3 class="font-display font-extrabold text-lg text-white truncate">GTA 5 — Full PC Game</h3>
+                <p class="text-xs text-emerald-100/80 mt-0.5">Direct Google Drive / Mega high-speed setup</p>
+                <div class="mt-2 flex items-center justify-between">
+                  <div>
+                    <span class="font-display text-xl font-extrabold text-brandYellow">K25</span>
+                    <span class="text-xs text-white/50 line-through ml-1.5">K80</span>
+                  </div>
+                  <button onclick="checkoutBySku('gta5-pc')" class="px-3.5 py-1.5 rounded-full bg-brandGreen hover:bg-emerald-400 text-gray-950 font-extrabold text-xs transition cursor-pointer">
+                    Buy K25
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate-float-delayed mt-4 ml-8 bg-white text-gray-900 rounded-3xl p-4 shadow-2xl border border-gray-100">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brandDark flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-brandDark">Exam Season Ready</div>
+                <div class="font-bold text-sm truncate">ECZ Grade 12 Maths Past Papers</div>
+                <div class="text-xs text-gray-500">2015–2024 Papers + Marking Keys</div>
+              </div>
+              <button onclick="checkoutBySku('g12-maths-papers')" class="px-3.5 py-2 rounded-xl bg-brandDark text-white font-extrabold text-xs shrink-0 hover:bg-brandDeep transition cursor-pointer">
+                K10
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE TICKER STRIP -->
+  <div class="bg-gray-900 text-white py-2.5 overflow-hidden border-b border-gray-800">
+    <div class="flex whitespace-nowrap animate-marquee text-xs font-semibold tracking-wide">
+      <div class="flex items-center space-x-8 px-4">
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Chanda (Ndola) just downloaded Grade 12 Biology Papers for K10</span>
+        <span><i class="fa-solid fa-bolt text-brandYellow mr-1.5"></i> Pay via *115# on MTN MoMo &amp; Airtel Money</span>
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Brian (Lusaka) grabbed GTA 5 Full PC Game for K25</span>
+        <span><i class="fa-solid fa-fire text-brandYellow mr-1.5"></i> Call of Duty: Black Ops &amp; Mortal Kombat now live under Games!</span>
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Mwansa (Kitwe) ordered Professional CV + Cover Letter</span>
+      </div>
+      <div class="flex items-center space-x-8 px-4" aria-hidden="true">
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Chanda (Ndola) just downloaded Grade 12 Biology Papers for K10</span>
+        <span><i class="fa-solid fa-bolt text-brandYellow mr-1.5"></i> Pay via *115# on MTN MoMo &amp; Airtel Money</span>
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Brian (Lusaka) grabbed GTA 5 Full PC Game for K25</span>
+        <span><i class="fa-solid fa-fire text-brandYellow mr-1.5"></i> Call of Duty: Black Ops &amp; Mortal Kombat now live under Games!</span>
+        <span><i class="fa-solid fa-circle-check text-brandGreen mr-1.5"></i> Mwansa (Kitwe) ordered Professional CV + Cover Letter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-gray-200/90 p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-brandDark font-display font-extrabold flex items-center justify-center shrink-0">1</div>
+        <div>
+          <h3 class="font-bold text-sm text-gray-900">Pick Your Digital Item</h3>
+          <p class="text-xs text-gray-500">Add to cart or hit Buy Now for instant checkout.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200/90 p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 font-display font-extrabold flex items-center justify-center shrink-0">2</div>
+        <div>
+          <h3 class="font-bold text-sm text-gray-900">Pay via *115# MoMo</h3>
+          <p class="text-xs text-gray-500">Quick transfer on MTN MoMo or Airtel Money.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200/90 p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-brandGreen font-display font-extrabold flex items-center justify-center shrink-0">3</div>
+        <div>
+          <h3 class="font-bold text-sm text-gray-900">Get Link on WhatsApp</h3>
+          <p class="text-xs text-gray-500">Receive your direct download link immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY FILTER PILLS, SORT & PRODUCT GRID -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 scroll-mt-16">
+    <div id="cats" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+      <button onclick="filterCat('all', this)" class="cat active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brandDark text-white shadow-sm transition cursor-pointer">All Items</button>
+      <button onclick="filterCat('games', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-gamepad mr-1 text-brandDark"></i>Games</button>
+      <button onclick="filterCat('papers', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-graduation-cap mr-1 text-brandDark"></i>Past Papers</button>
+      <button onclick="filterCat('ebook', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-book mr-1 text-brandDark"></i>Ebooks</button>
+      <button onclick="filterCat('movies', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-film mr-1 text-brandDark"></i>Movies</button>
+      <button onclick="filterCat('courses', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-chalkboard-user mr-1 text-brandDark"></i>Courses</button>
+      <button onclick="filterCat('software', this)" class="cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer"><i class="fa-solid fa-laptop-code mr-1 text-brandDark"></i>Software</button>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-l-4 border-brandDark pl-3.5">
+      <div>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900">Trending Digital Downloads</h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Tap any product image to preview details, file size &amp; format.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="productCountLabel" class="text-xs sm:text-sm font-semibold text-gray-500">0 items</span>
+        <select id="sortSelect" onchange="searchProducts()" aria-label="Sort products"
+          class="bg-white border border-gray-300 rounded-full px-3.5 py-2 text-xs font-bold text-gray-700 focus:outline-none focus:border-brandDark cursor-pointer">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="productGrid"></div>
+  </section>
+
+  <!-- FLASH COMBO BUNDLES -->
+  <section id="bundles" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 scroll-mt-16">
+    <div class="bg-gradient-to-r from-brandDeep via-brandDark to-emerald-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-72 h-72 bg-brandYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 relative z-10">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brandYellow text-gray-900 text-xs font-extrabold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-bolt"></i> Mega Combo Packs
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Save Up To 65% With Bundles</h2>
+          <p class="text-sm text-emerald-100/85 mt-1">Get complete collections at one pocket-friendly ZMW bundle price.</p>
+        </div>
+        <div class="bg-black/30 border border-white/15 px-4 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 self-start md:self-auto">
+          <i class="fa-regular fa-clock text-brandYellow"></i>
+          <span>Promo resets in: <span id="dealCountdown" class="font-mono text-brandYellow text-sm">11:59:59</span></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-brandYellow mb-2">
+              <span>STUDENT EXAM BUNDLE</span>
+              <span class="bg-white/15 px-2 py-0.5 rounded-full text-white">Save K50</span>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">All Grade 12 Past Papers (8 Subjects)</h3>
+            <p class="text-xs text-emerald-100/80 mt-2 leading-relaxed">Maths, English, Biology, Chemistry, Physics, Geography, Commerce &amp; Accounts (2015–2024 + Answers).</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
+            <div>
+              <span class="font-display text-2xl font-extrabold text-brandYellow">K30</span>
+              <span class="text-xs text-white/50 line-through ml-1.5">K80</span>
+            </div>
+            <button onclick="checkoutBySku('bundle-g12-all')" class="px-4 py-2 rounded-full bg-brandYellow hover:bg-yellow-400 text-gray-900 font-extrabold text-xs transition cursor-pointer">
+              Grab Bundle
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-brandYellow/40 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-brandYellow mb-2">
+              <span>GAMER STARTER PACK</span>
+              <span class="bg-brandYellow text-gray-900 px-2 py-0.5 rounded-full">Best Value</span>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">GTA 5 + FIFA 26 PC Combo</h3>
+            <p class="text-xs text-emerald-100/80 mt-2 leading-relaxed">Both full PC games with offline installers, controller setup guide, and fast cloud links.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
+            <div>
+              <span class="font-display text-2xl font-extrabold text-brandYellow">K45</span>
+              <span class="text-xs text-white/50 line-through ml-1.5">K55</span>
+            </div>
+            <button onclick="checkoutBySku('bundle-gta5-fifa26')" class="px-4 py-2 rounded-full bg-brandYellow hover:bg-yellow-400 text-gray-900 font-extrabold text-xs transition cursor-pointer">
+              Grab Bundle
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-brandYellow mb-2">
+              <span>CREATOR &amp; OFFICE PRO</span>
+              <span class="bg-white/15 px-2 py-0.5 rounded-full text-white">Save K20</span>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">Office 2024 + CapCut Pro + Canva Pro</h3>
+            <p class="text-xs text-emerald-100/80 mt-2 leading-relaxed">Everything you need for school assignments, business proposals, and viral TikTok/Facebook edits.</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
+            <div>
+              <span class="font-display text-2xl font-extrabold text-brandYellow">K35</span>
+              <span class="text-xs text-white/50 line-through ml-1.5">K55</span>
+            </div>
+            <button onclick="checkoutBySku('bundle-creator-pro')" class="px-4 py-2 rounded-full bg-brandYellow hover:bg-yellow-400 text-gray-900 font-extrabold text-xs transition cursor-pointer">
+              Grab Bundle
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECZ PAST PAPERS FINDER & 24-HOUR CV BUILDER -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+      <div id="papers" class="scroll-mt-20 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-brandDark/15 text-brandDark flex items-center justify-center text-xl">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brandDark">Exam Prep Hub</span>
+            <h2 class="font-display text-2xl font-extrabold text-gray-900">ECZ Past Papers Finder</h2>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-6">
+          Select your grade, subject, and year to get verified ECZ question papers + marking schemes delivered immediately.
+        </p>
+
+        <div class="space-y-4">
+          <div>
+            <label for="grade" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Grade / Level</label>
+            <select id="grade" onchange="updatePaperPreview()"
+              class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 focus:outline-none">
+              <option>Grade 7</option>
+              <option>Grade 9</option>
+              <option selected>Grade 12</option>
+              <option>College / University</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="subject" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Subject</label>
+              <select id="subject" onchange="updatePaperPreview()"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 focus:outline-none">
+                <option>Mathematics</option>
+                <option>English</option>
+                <option>Biology</option>
+                <option>Chemistry</option>
+                <option>Physics</option>
+                <option>Geography</option>
+                <option>Commerce</option>
+                <option>Principles of Accounts</option>
+              </select>
+            </div>
+            <div>
+              <label for="year" class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5">Year</label>
+              <select id="year" onchange="updatePaperPreview()"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-3 text-sm font-semibold text-gray-800 focus:outline-none">
+                <option>2024</option>
+                <option>2023</option>
+                <option>2022</option>
+                <option>2021</option>
+                <option>2020</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/80 border border-brandDark/20 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-brandDark">Available for Instant PDF</span>
+              <div id="paperPreviewTitle" class="text-sm font-bold text-gray-900 mt-0.5">Grade 12 Mathematics 2024 Papers</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="paperPriceDisplay" class="font-display text-xl font-extrabold text-brandDark">K10</div>
+              <div class="text-[11px] text-gray-500">PDF + Answers</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="findPapers()"
+            class="w-full py-3.5 px-5 rounded-xl bg-brandDark hover:bg-brandDeep text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-magnifying-glass text-brandYellow"></i>
+            <span id="paperFindBtnText">Find &amp; Download - K10</span>
+          </button>
+          <p id="paperResult" class="text-xs font-bold text-brandDark min-h-[18px]"></p>
+        </div>
+      </div>
+
+      <div id="cv" class="scroll-mt-20 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-300/60 text-amber-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">We Make It For You in 24hrs</span>
+            <h2 class="font-display text-2xl font-extrabold text-gray-900">CV and Letter Builder</h2>
+          </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-6">
+          Fill this form, pay via Mobile Money (*115#), and we send your professional PDF CV or letter straight to your WhatsApp within 24 hours.
+        </p>
+
+        <form onsubmit="submitCvOrder(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="cvName" class="block text-xs font-bold text-gray-600 mb-1">Full Name *</label>
+              <input id="cvName" type="text" maxlength="80" required placeholder="e.g. Chanda Mwape"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cvPhone" class="block text-xs font-bold text-gray-600 mb-1">Phone / WhatsApp Number *</label>
+              <input id="cvPhone" type="tel" maxlength="20" required placeholder="e.g. 0977123456"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="cvRole" class="block text-xs font-bold text-gray-600 mb-1">Job You Are Applying For *</label>
+              <input id="cvRole" type="text" maxlength="80" required placeholder="e.g. Sales Officer / Nurse"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cvPackage" class="block text-xs font-bold text-gray-600 mb-1">Document Package</label>
+              <select id="cvPackage" onchange="updateCvPrice()"
+                class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-900 focus:outline-none">
+                <option value="cv-pro">Professional CV - K40</option>
+                <option value="letter-app">Application Letter - K25</option>
+                <option value="letter-resign">Resignation Letter - K25</option>
+                <option value="cv-bundle">CV + Application Letter - K60</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="cvDetails" class="block text-xs font-bold text-gray-600 mb-1">Your experience, education, skills...</label>
+            <textarea id="cvDetails" rows="3" maxlength="500" placeholder="List your school/college, previous work, or key skills..."
+              class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-2.5 text-sm text-gray-900 focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-brandDark hover:bg-brandDeep text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-paper-plane text-brandYellow"></i>
+            <span id="cvOrderBtnText">Order Professional CV - Pay K40</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS WEB DESIGN PACKAGES -->
+  <section id="web" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-brandDark">Zedclick Web Agency</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900 mt-1">We Build Websites For Your Business</h2>
+      <p class="text-sm sm:text-base text-gray-500 mt-2">
+        Modern, mobile-friendly websites with direct WhatsApp ordering and Mobile Money (*115#) payments — now at affordable startup rates.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-3xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gray-100 text-gray-700">STARTER</span>
+            <span class="text-xs font-semibold text-gray-500">Delivery 3 Days</span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900">K850</span>
+            <span class="text-sm text-gray-400 line-through">K1,500</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-gray-600">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> 5 Custom Pages</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Direct WhatsApp Button</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> 100% Mobile Friendly</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Delivery in 3 Days</li>
+          </ul>
+        </div>
+        <button onclick="checkoutBySku('web-starter')"
+          class="mt-8 w-full py-3.5 rounded-full bg-gray-100 hover:bg-brandDark hover:text-white text-gray-900 font-bold text-sm transition cursor-pointer">
+          Order Starter
+        </button>
+      </div>
+
+      <div class="card-hover bg-white rounded-3xl border-2 border-brandDark p-7 shadow-xl flex flex-col justify-between relative">
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brandYellow text-gray-900 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm">
+          Most Popular
+        </div>
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-brandDark">BUSINESS</span>
+            <span class="text-xs font-bold text-brandDark">Delivery 5 Days</span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-brandDark">K1,800</span>
+            <span class="text-sm text-gray-400 line-through">K3,500</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-gray-700">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> 10 Pages + Blog</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Google Maps + SEO</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Customer Contact Forms</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Delivery in 5 Days</li>
+          </ul>
+        </div>
+        <button onclick="checkoutBySku('web-business')"
+          class="mt-8 w-full py-3.5 rounded-full bg-brandDark hover:bg-brandDeep text-white font-bold text-sm shadow-md transition cursor-pointer">
+          Order Business
+        </button>
+      </div>
+
+      <div class="card-hover bg-white rounded-3xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700">E-COMMERCE</span>
+            <span class="text-xs font-semibold text-gray-500">Delivery 7 Days</span>
+          </div>
+          <div class="mt-5 flex items-baseline gap-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-gray-900">K3,200</span>
+            <span class="text-sm text-gray-400 line-through">K6,000</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-gray-600">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Complete Online Shop</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> MoMo Payments (*115#)</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Order Admin Dashboard</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brandDark"></i> Delivery in 7 Days</li>
+          </ul>
+        </div>
+        <button onclick="checkoutBySku('web-ecommerce')"
+          class="mt-8 w-full py-3.5 rounded-full bg-gray-100 hover:bg-brandDark hover:text-white text-gray-900 font-bold text-sm transition cursor-pointer">
+          Order E-commerce
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS & FAQ -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <div class="mb-6 border-l-4 border-brandDark pl-3.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brandDark">Verified Zambian Customers</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900">What People Say</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-brandDark font-extrabold text-sm flex items-center justify-center shrink-0">B</div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-bold text-gray-900 text-sm">Brian — Lusaka</span>
+                <div class="flex text-brandYellow text-[11px]">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-gray-700 text-sm leading-relaxed">"I paid K25 with MoMo and got my GTA 5 in 1 minute. Cheapest and fastest site in Zed!"</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 font-extrabold text-sm flex items-center justify-center shrink-0">M</div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-bold text-gray-900 text-sm">Mwansa — Kitwe</span>
+                <div class="flex text-brandYellow text-[11px]">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-gray-700 text-sm leading-relaxed">"They made my CV for K40 and I got called for interview next day!"</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 text-brandDark font-extrabold text-sm flex items-center justify-center shrink-0">C</div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-bold text-gray-900 text-sm">Chanda — Ndola</span>
+                <div class="flex text-brandYellow text-[11px]">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <p class="text-gray-700 text-sm leading-relaxed">"I bought the Grade 12 bundle for K30, passed all my exams."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="mb-6 border-l-4 border-brandYellow pl-3.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Help &amp; Support</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900">Quick Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm text-gray-900 cursor-pointer">
+              <span>How fast do I receive my download?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform" id="faqIcon0"></i>
+            </button>
+            <div id="faqBody0" class="px-5 pb-4 text-xs text-gray-600 leading-relaxed">
+              Immediately after you send your Mobile Money (*115#) payment and tap Confirm, your WhatsApp message opens with your verified payment reference so we send your direct download link in 1–2 minutes.
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm text-gray-900 cursor-pointer">
+              <span>Which Mobile Money networks work?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform" id="faqIcon1"></i>
+            </button>
+            <div id="faqBody1" class="hidden px-5 pb-4 text-xs text-gray-600 leading-relaxed">
+              Both <strong>MTN MoMo</strong> and <strong>Airtel Money</strong> via USSD <strong>*115#</strong> are supported in Zambian Kwacha (ZMW).
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between font-bold text-sm text-gray-900 cursor-pointer">
+              <span>Can I request a game or book not listed?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform" id="faqIcon2"></i>
+            </button>
+            <div id="faqBody2" class="hidden px-5 pb-4 text-xs text-gray-600 leading-relaxed">
+              Yes! Click "Request Any File" or message us on WhatsApp (0773589265) with the title, and we will source it for you.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-footerDark text-gray-300 pt-14 pb-24 sm:pb-12 mt-12 border-t border-gray-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-800 items-start">
+        <div class="text-center md:text-left">
+          <a href="#" class="inline-flex items-center justify-center md:justify-start space-x-2.5 mb-3.5 group">
+            <div class="w-9 h-9 bg-gradient-to-br from-brandDark to-brandDeep rounded-xl flex items-center justify-center text-brandYellow font-display font-extrabold text-lg shadow-md">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <span class="font-display text-xl font-extrabold tracking-tight text-white">Zed<span class="text-brandGreen">click</span></span>
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-gray-400 -mt-1">Zambia's Digital Store</span>
+            </div>
+          </a>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-xs mx-auto md:mx-0">
+            Zambia's biggest instant digital store. Pay easily with MTN MoMo &amp; Airtel Money (<strong class="text-white">*115#</strong>) and download in seconds.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 bg-footerCard border border-gray-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-brandGreen"></span>
+            <span>MoMo USSD: *115# Active</span>
+          </div>
+        </div>
+
+        <div class="text-center md:text-left">
+          <h3 class="font-display text-xs font-extrabold uppercase tracking-widest text-white mb-4">Quick Navigation</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-gray-400 max-w-xs mx-auto md:mx-0">
+            <a href="#shop" class="hover:text-brandYellow transition">Shop All</a>
+            <a href="#bundles" class="hover:text-brandYellow transition">Combo Bundles</a>
+            <a href="#papers" class="hover:text-brandYellow transition">ECZ Past Papers</a>
+            <a href="#cv" class="hover:text-brandYellow transition">24hr CV Builder</a>
+            <a href="#web" class="hover:text-brandYellow transition">Web Design</a>
+            <button type="button" onclick="openRequestModal()" class="text-center md:text-left hover:text-brandYellow transition cursor-pointer">Request a File</button>
+          </div>
+        </div>
+
+        <div class="text-center md:text-left">
+          <h3 class="font-display text-xs font-extrabold uppercase tracking-widest text-white mb-4">Direct Contact &amp; Support</h3>
+          <div class="flex flex-col space-y-2.5 text-xs sm:text-sm max-w-xs mx-auto md:mx-0">
+            <a href="https://wa.me/260773589265" target="_blank" rel="noopener noreferrer"
+              class="w-full bg-footerCard border border-gray-800 hover:border-brandGreen px-4 py-2.5 rounded-xl text-white flex items-center justify-center md:justify-start gap-2.5 transition">
+              <i class="fa-brands fa-whatsapp text-brandGreen text-base"></i>
+              <span>WhatsApp: <strong>0773589265</strong></span>
+            </a>
+            <a href="mailto:hello@zedclick.co.zm"
+              class="w-full bg-footerCard border border-gray-800 hover:border-brandYellow px-4 py-2.5 rounded-xl text-white flex items-center justify-center md:justify-start gap-2.5 transition">
+              <i class="fa-solid fa-envelope text-brandYellow"></i>
+              <span class="truncate">Email: <strong>hello@zedclick.co.zm</strong></span>
+            </a>
+            <div class="w-full bg-footerCard/60 border border-gray-800/80 px-4 py-2.5 rounded-xl text-emerald-300 flex items-center justify-center md:justify-start gap-2.5 font-semibold">
+              <i class="fa-solid fa-bolt text-brandYellow"></i>
+              <span>Fast Support: 24/7 Instant Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <p>&copy; 2026 Zedclick Zambia. All Rights Reserved.</p>
+        <p class="font-semibold text-gray-400">Click &bull; Pay (*115#) &bull; Download</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/260773589265?text=Hello%20Zedclick!%20I%20would%20like%20to%20place%20an%20order."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp 0773589265"
+     class="fixed bottom-5 right-5 z-40 animate-pulse-glow inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-3.5 rounded-full shadow-2xl hover:scale-105 transition">
+    <i class="fa-brands fa-whatsapp text-xl"></i>
+    <span class="hidden sm:inline">Chat on WhatsApp</span>
+  </a>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeQuickView()"></div>
+    <div class="relative bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden z-10">
+      <button onclick="closeQuickView()" aria-label="Close Preview" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-white/90 hover:bg-gray-100 flex items-center justify-center text-gray-700 shadow-sm cursor-pointer z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="qvImage" src="" alt="" onerror="this.src='https://placehold.co/600x400/0b523b/ffffff?text=Zedclick+Digital'" class="w-full h-56 object-cover bg-gray-100" />
+      <div class="p-6">
+        <div class="flex items-center justify-between">
+          <span id="qvCategory" class="text-xs font-extrabold uppercase tracking-wider text-brandDark">Category</span>
+          <span id="qvMeta" class="text-xs font-semibold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">PDF / Instant</span>
+        </div>
+        <h3 id="qvTitle" class="font-display text-2xl font-extrabold text-gray-900 mt-1.5">Product Title</h3>
+        <p id="qvDesc" class="text-sm text-gray-600 mt-2 leading-relaxed">Product description</p>
+        <div class="mt-4 flex items-baseline gap-2">
+          <span id="qvPrice" class="font-display text-2xl font-extrabold text-brandDark">K25</span>
+          <span id="qvOldPrice" class="text-sm text-gray-400 line-through">K80</span>
+        </div>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <button id="qvAddBtn" type="button" class="py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-sm cursor-pointer">
+            Add to Cart
+          </button>
+          <button id="qvBuyBtn" type="button" class="py-3 rounded-xl bg-brandDark hover:bg-brandDeep text-white font-bold text-sm cursor-pointer">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUEST FILE MODAL -->
+  <div id="requestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeRequestModal()"></div>
+    <div class="relative bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 sm:p-7 z-10">
+      <button onclick="closeRequestModal()" aria-label="Close Request Modal" class="absolute right-5 top-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-extrabold uppercase tracking-wider text-brandDark">Custom Sourcing</span>
+      <h3 class="font-display text-2xl font-extrabold text-gray-900 mt-0.5">Request Any File</h3>
+      <p class="text-xs text-gray-500 mt-1 mb-4">Looking for a specific PC game, movie, software, or study guide? Send it straight to our WhatsApp.</p>
+      <form onsubmit="submitCustomRequest(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">What do you need? *</label>
+          <input id="reqTitle" type="text" maxlength="120" required placeholder="e.g. Call of Duty Black Ops / Grade 12 Chemistry 2024"
+            class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brandDark" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Category</label>
+          <select id="reqCat" class="w-full bg-gray-50 border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:border-brandDark">
+            <option>PC / Mobile Game</option>
+            <option>ECZ Past Paper / Study Notes</option>
+            <option>Movie / Series Pack</option>
+            <option>Software / App</option>
+            <option>Ebook / Course</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-base"></i> Send Request on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SAVED DRAWER -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleSavedDrawer(false)"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <i class="fa-solid fa-heart text-red-500 text-lg"></i>
+          <h3 class="font-display text-lg font-extrabold text-gray-900">Saved Items</h3>
+        </div>
+        <button onclick="toggleSavedDrawer(false)" aria-label="Close Saved" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="savedItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart(false)"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-gray-200 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <i class="fa-solid fa-cart-shopping text-brandDark text-lg"></i>
+          <h3 class="font-display text-lg font-extrabold text-gray-900">Your Cart</h3>
+        </div>
+        <button onclick="toggleCart(false)" aria-label="Close Cart" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div id="cartFooter" class="p-5 border-t border-gray-200 bg-gray-50 hidden">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-sm font-semibold text-gray-600">Subtotal (ZMW)</span>
+          <span id="cartTotal" class="font-display font-extrabold text-xl text-brandDark">K0</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Instant delivery via WhatsApp (0773589265) after payment.</p>
+        <button onclick="openCart()" class="w-full bg-brandDark hover:bg-brandDeep text-white font-bold py-3.5 rounded-full transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-lock text-brandYellow"></i> Checkout with MoMo (*115#)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="payModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/65 backdrop-blur-sm" onclick="closeModal()"></div>
+    <div class="relative bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl p-6 sm:p-7 z-10">
+      <button onclick="closeModal()" aria-label="Close Checkout" class="absolute right-5 top-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <span class="text-[11px] font-extrabold uppercase tracking-wider text-brandDark">Instant MoMo Checkout</span>
+      <h3 class="font-display text-2xl font-extrabold text-gray-900">Checkout</h3>
+
+      <div class="mt-4 bg-gray-50 border border-gray-200 rounded-2xl p-4">
+        <div class="text-xs text-gray-500 font-medium">Order Summary</div>
+        <div id="checkoutItem" class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Item</div>
+        <div class="mt-2.5 pt-2.5 border-t border-gray-200 flex items-center justify-between">
+          <span class="text-xs font-semibold text-gray-500">Total Amount:</span>
+          <span id="checkoutAmountDisplay" class="font-display text-lg font-extrabold text-brandDark">K0</span>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-xs font-bold text-gray-600 mb-2">Choose Mobile Money Network</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnMoMo" type="button" onclick="setPay('momo')"
+            class="py-2.5 px-3 rounded-xl border-2 border-brandDark bg-emerald-50 text-brandDark font-bold text-xs cursor-pointer transition">
+            MTN MoMo
+          </button>
+          <button id="btnAirtel" type="button" onclick="setPay('airtel')"
+            class="py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-bold text-xs cursor-pointer transition">
+            Airtel Money
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-emerald-50/90 border border-brandDark/20 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-semibold text-gray-600">Pay to:</div>
+          <div class="font-display font-extrabold text-base text-gray-900">
+            <span id="merchantNumberDisplay">0967443353</span>
+            <span id="merchantLabelDisplay" class="text-xs font-semibold text-brandDark">- Zedclick Store (MTN)</span>
+          </div>
+        </div>
+        <button type="button" onclick="copyMerchantNumber()"
+          class="px-3 py-1.5 rounded-xl bg-white hover:bg-brandDark hover:text-white text-brandDark border border-brandDark/25 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0">
+          <i class="fa-regular fa-copy"></i> Copy
+        </button>
+      </div>
+
+      <div id="pinInfo" class="mt-3 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-1.5"></div>
+
+      <div class="mt-4">
+        <label for="phoneNum" class="block text-xs font-bold text-gray-700 mb-1">Enter your MoMo / WhatsApp number *</label>
+        <input id="phoneNum" type="tel" maxlength="16" placeholder="Enter your MoMo number e.g. 0967443353"
+          class="w-full bg-gray-50 border border-gray-300 focus:border-brandDark focus:ring-2 focus:ring-brandDark/20 rounded-xl px-4 py-3 text-sm text-gray-900 focus:outline-none" />
+      </div>
+
+      <button id="confirmPayBtn" type="button" onclick="confirmPay()"
+        class="mt-4 w-full bg-brandDark hover:bg-brandDeep text-white font-extrabold py-3.5 rounded-full shadow-md transition cursor-pointer">
+        I Have Paid - Confirm
+      </button>
+
+      <div id="payResult" class="mt-4"></div>
+
+      <button type="button" onclick="closeModal()" class="mt-3 w-full text-center text-xs font-semibold text-gray-500 hover:text-gray-800 py-1 cursor-pointer">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Point this to your backend server when running locally or in production
+    const API_BASE_URL = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+      ? "http://localhost:4000"
+      : "";
+
+    function escapeHTML(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeImageURL(url = "") {
+      const trimmed = String(url).trim();
+      if (/^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(trimmed) || /^[a-zA-Z0-9._/-]+\.(jpg|jpeg|png|webp|gif)$/i.test(trimmed)) {
+        return trimmed;
+      }
+      return "https://placehold.co/600x400/0b523b/ffffff?text=Zedclick+Digital";
+    }
+
+    function normalizeZambiaPhone(raw = "") {
+      const digits = String(raw).replace(/[^\d+]/g, "");
+      if (/^0(9[567]|7[567])\d{7}$/.test(digits)) return digits;
+      if (/^\+?260(9[567]|7[567])\d{7}$/.test(digits)) {
+        return "0" + digits.replace(/^\+?260/, "");
+      }
+      return null;
+    }
+
+    function generateLocalFallbackRef() {
+      const bytes = new Uint8Array(4);
+      crypto.getRandomValues(bytes);
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      return `ZC-${hex}`;
+    }
+
+    let lastActionTimestamp = 0;
+    function checkRateLimit(cooldownMs = 1500) {
+      const now = Date.now();
+      if (now - lastActionTimestamp < cooldownMs) {
+        showToast("Please wait a moment before repeating that action.", true);
+        return false;
+      }
+      lastActionTimestamp = now;
+      return true;
+    }
+
+    const CATALOG_SKUS = {
+      "gta5-pc": { name: "GTA 5 - PC Full Game", cat: "games", price: 25, old: 80, meta: "PC Digital • Direct Link", desc: "Complete Grand Theft Auto V PC digital edition with direct high-speed download link and step-by-step setup guide.", img: "1000017188.jpg" },
+      "fifa26-pc": { name: "FIFA 26 - PC Game", cat: "games", price: 30, old: 100, meta: "PC Digital • Offline/Local", desc: "Latest football squads, career mode, and offline/local multiplayer PC installer with easy setup instructions.", img: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80" },
+      "cod-blackops": { name: "Call of Duty: Black Ops - PC Full Game", cat: "games", price: 25, old: 85, meta: "PC Digital • Direct Link", desc: "Complete Call of Duty: Black Ops PC full game featuring campaign, Zombies mode, and high-speed direct link.", img: "1000017185.jpg" },
+      "mortal-kombat": { name: "Mortal Kombat - PC Full Game", cat: "games", price: 20, old: 75, meta: "PC Digital • Offline/2P", desc: "Full Mortal Kombat PC edition with Story Mode, Arcade Ladder, and 2-player local controller support.", img: "1000017186.jpg" },
+      "gta6-pc": { name: "Grand Theft Auto VI (GTA 6) - Pre-Order / PC Pack", cat: "games", price: 40, old: 120, meta: "PC Digital • Early Access", desc: "Grand Theft Auto VI PC edition with priority cloud access and step-by-step installation guide.", img: "1000017187.jpg" },
+      "g12-maths-papers": { name: "Grade 12 Maths Past Papers 2015-2024", cat: "papers", price: 10, old: 35, meta: "PDF • Papers + Answers", desc: "Complete 10-year ECZ Grade 12 Mathematics Paper 1 & Paper 2 archive with worked marking schemes in PDF.", img: "https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600&q=80" },
+      "g12-bio-papers": { name: "Grade 12 Biology Papers + Answers", cat: "papers", price: 10, old: 35, meta: "PDF • Papers + Answers", desc: "Verified ECZ Grade 12 Biology past examination papers and full official marking keys for fast revision.", img: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80" },
+      "ebook-money-online": { name: "How To Make Money Online - Ultimate Beginners Guide", cat: "ebook", price: 15, old: 60, meta: "PDF Ebook • Instant", desc: "By Mandy Parker — Ultimate beginners guide to earn money from home through freelancing, blogging, and affiliate marketing.", img: "1000017236.jpg" },
+      "ebook-billionaire-secret": { name: "The Billionaires Secret - Herbert Tabin", cat: "ebook", price: 20, old: 75, meta: "PDF Ebook • Instant", desc: "How the world's wealthiest people get rich and stay rich with smart wealth-building strategies.", img: "1000017235.jpg" },
+      "ebook-path-wealth": { name: "How To Become A Billionaire - Path To Wealth", cat: "ebook", price: 20, old: 70, meta: "PDF Ebook • Instant", desc: "By M K Devidasan — Practical principles, mindset shifts, and financial habits on the path to wealth.", img: "1000017233.jpg" },
+      "ebook-love-secrets": { name: "True Love & Relationship Secrets Ebook", cat: "ebook", price: 15, old: 50, meta: "PDF Ebook • Instant", desc: "Complete relationship, romance, and dating guide on building deep trust and lasting love.", img: "1000017232.jpg" },
+      "ebook-weight-loss": { name: "How To Lose Weight Fast And Safely Ebook", cat: "ebook", price: 15, old: 55, meta: "PDF Ebook • Instant", desc: "Step-by-step fitness and nutrition handbook covering healthy diet plans, workouts, and daily habits.", img: "1000017228.jpg" },
+      "biz-plan-zm": { name: "Business Plan Template - Zambia", cat: "ebook", price: 10, old: 50, meta: "Word + Excel • Editable", desc: "Editable Word & Excel business plan and financial projection template structured for Zambian banks & CEEC.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" },
+      "movies-action-20": { name: "Action Blockbusters Mega Movie Pack (20 HD Movies)", cat: "movies", price: 20, old: 80, meta: "20 HD MP4s • Mobile/PC", desc: "20 high-definition action blockbusters formatted in MP4 for smooth playback on phones and laptops.", img: "1000017261.jpg" },
+      "movies-animated-9": { name: "Animated & Fantasy Movies Pack (9 HD Movies)", cat: "movies", price: 15, old: 60, meta: "9 HD MP4s • Mobile/PC", desc: "9 animated and fantasy HD movies ready for instant download.", img: "1000017262.jpg" },
+      "movies-nollywood": { name: "Trending Nollywood / Nigerian Movies Pack", cat: "movies", price: 15, old: 60, meta: "Nigerian Movies • Instant Link", desc: "Trending Nollywood & Nigerian drama movies ready for instant download.", img: "1000017275_2.jpg" },
+      "movies-zambian": { name: "Zambian Cinema Pack (6 Featured Films)", cat: "movies", price: 15, old: 60, meta: "6 Zambian Films • Instant Link", desc: "Featured Zambian cinema & short films pack for instant download.", img: "1000017303_2.jpg" },
+      "movies-nh-50": { name: "Nollywood & Hollywood Movies Pack (50 Movies)", cat: "movies", price: 15, old: 60, meta: "50 HD MP4s • Mobile/PC", desc: "Curated collection of 50 HD Nollywood & Hollywood movies ready for instant download.", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80" },
+      "sw-office2024": { name: "Microsoft Office 2024 + Windows 11 Pro", cat: "software", price: 20, old: 120, meta: "Windows PC • Full Suite", desc: "Full Word, Excel, PowerPoint 2024 suite plus Windows 11 Pro digital download and setup guide.", img: "https://images.unsplash.com/photo-1625316708582-7c38734be31d?w=600&q=80" },
+      "sw-capcut-canva": { name: "CapCut Pro + Canva Pro - 1 Year", cat: "software", price: 20, old: 80, meta: "Android / iOS / PC", desc: "Pro editing templates, background tools, and high-res export features.", img: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80" },
+      "course-forex": { name: "Learn Forex Trading Course - Beginner to Pro", cat: "courses", price: 45, old: 180, meta: "HD Video Course", desc: "Complete video course covering market structure, risk management, and chart analysis.", img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" },
+      "course-photoshop": { name: "Learn Graphic Design with Photoshop", cat: "courses", price: 25, old: 90, meta: "Video + Project Files", desc: "Hands-on training to design flyers, logos, and social media posters using Photoshop.", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" },
+      "g9-science-papers": { name: "Grade 9 Science Papers", cat: "papers", price: 10, old: 35, meta: "PDF • Papers + Answers", desc: "ECZ Grade 9 Integrated Science past papers and revision answers in PDF format.", img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" },
+      "bundle-g12-all": { name: "All Grade 12 Past Papers Mega Bundle (8 Subjects)", cat: "papers", price: 30, old: 80, meta: "PDF Bundle", desc: "Maths, English, Biology, Chemistry, Physics, Geography, Commerce & Accounts.", img: "https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600&q=80" },
+      "bundle-gta5-fifa26": { name: "GTA 5 + FIFA 26 PC Combo", cat: "games", price: 45, old: 55, meta: "PC Combo", desc: "Both full PC games with offline installers and setup guide.", img: "1000017188.jpg" },
+      "bundle-creator-pro": { name: "Office 2024 + CapCut Pro + Canva Pro Bundle", cat: "software", price: 35, old: 55, meta: "Creator Bundle", desc: "Office 2024, CapCut Pro, and Canva Pro collection.", img: "https://images.unsplash.com/photo-1625316708582-7c38734be31d?w=600&q=80" },
+      "ecz-single-paper": { name: "ECZ Past Paper PDF + Marking Scheme", cat: "papers", price: 10, old: 35, meta: "PDF • Instant", desc: "Selected ECZ examination paper and answer guide.", img: "https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600&q=80" },
+      "cv-pro": { name: "Professional CV (24hr Service)", cat: "services", price: 40, old: 90, meta: "PDF • 24hr Delivery", desc: "Custom-crafted professional CV delivered via WhatsApp within 24 hours.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" },
+      "letter-app": { name: "Application Letter (24hr Service)", cat: "services", price: 25, old: 60, meta: "PDF/DOCX • 24hr", desc: "Tailored job application letter delivered within 24 hours.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" },
+      "letter-resign": { name: "Resignation Letter (24hr Service)", cat: "services", price: 25, old: 60, meta: "PDF/DOCX • 24hr", desc: "Clean, polite resignation letter delivered within 24 hours.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" },
+      "cv-bundle": { name: "CV + Application Letter (24hr Service)", cat: "services", price: 60, old: 140, meta: "PDF Bundle • 24hr", desc: "Matching professional CV and job application letter delivered within 24 hours.", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" },
+      "web-starter": { name: "Starter Website Package", cat: "web", price: 850, old: 1500, meta: "5 Pages • 3 Days", desc: "5-page mobile-friendly business website with WhatsApp integration.", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" },
+      "web-business": { name: "Business Website Package", cat: "web", price: 1800, old: 3500, meta: "10 Pages + Blog • 5 Days", desc: "10-page website with blog, SEO basics, maps, and contact forms.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" },
+      "web-ecommerce": { name: "E-commerce Website Package", cat: "web", price: 3200, old: 6000, meta: "Online Store • 7 Days", desc: "Full online storefront with product catalog and order workflow.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" }
+    };
+
+    const STORE_SKUS = Object.keys(CATALOG_SKUS).filter(
+      sku => !sku.startsWith("bundle-") && !sku.startsWith("cv-") && !sku.startsWith("letter-") && !sku.startsWith("web-") && sku !== "ecz-single-paper"
+    );
+
+    let activeCategory = "all";
+    let cart = [];
+    let savedSkus = [];
+    let currentPay = "momo";
+    let currentOrderItems = [];
+    let currentOrderSummary = "";
+    let currentOrderTotal = 0;
+    let extraNotes = "";
+
+    function loadPersistedState() {
+      try {
+        const rawCart = JSON.parse(localStorage.getItem("zedclick_cart_v2") || "[]");
+        if (Array.isArray(rawCart)) {
+          cart = rawCart
+            .filter(item => item && typeof item.sku === "string" && CATALOG_SKUS[item.sku])
+            .map(item => ({
+              sku: item.sku,
+              qty: Math.min(20, Math.max(1, parseInt(item.qty, 10) || 1))
+            }));
+        }
+      } catch (_) {
+        cart = [];
+      }
+
+      try {
+        const rawSaved = JSON.parse(localStorage.getItem("zedclick_saved_v2") || "[]");
+        if (Array.isArray(rawSaved)) {
+          savedSkus = rawSaved.filter(sku => typeof sku === "string" && STORE_SKUS.includes(sku));
+        }
+      } catch (_) {
+        savedSkus = [];
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("zedclick_cart_v2", JSON.stringify(cart));
+      localStorage.setItem("zedclick_saved_v2", JSON.stringify(savedSkus));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadPersistedState();
+      render();
+      updateCart();
+      updateSavedUI();
+      updatePaperPreview();
+      updateCvPrice();
+      setPay("momo");
+      startPromoTimer();
+    });
+
+    function formatZMW(amount) {
+      const n = Number(amount) || 0;
+      return `K${n.toLocaleString()}`;
+    }
+
+    function startPromoTimer() {
+      let seconds = 11 * 3600 + 48 * 60 + 35;
+      const el = document.getElementById("dealCountdown");
+      if (!el) return;
+      setInterval(() => {
+        if (seconds <= 0) seconds = 12 * 3600;
+        seconds--;
+        const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function toggleCart(forceState) {
+      const drawer = document.getElementById("cartDrawer");
+      if (typeof forceState === "boolean") {
+        drawer.classList.toggle("hidden", !forceState);
+      } else {
+        drawer.classList.toggle("hidden");
+      }
+      updateCart();
+    }
+
+    function toggleSavedDrawer(forceState) {
+      const drawer = document.getElementById("savedDrawer");
+      if (typeof forceState === "boolean") {
+        drawer.classList.toggle("hidden", !forceState);
+      } else {
+        drawer.classList.toggle("hidden");
+      }
+      updateSavedUI();
+    }
+
+    function toggleSaveItem(sku) {
+      if (!STORE_SKUS.includes(sku)) return;
+      const idx = savedSkus.indexOf(sku);
+      if (idx > -1) {
+        savedSkus.splice(idx, 1);
+        showToast("Removed from saved items");
+      } else {
+        savedSkus.push(sku);
+        showToast("Saved for later!");
+      }
+      saveState();
+      updateSavedUI();
+      render(activeCategory, document.getElementById("searchInput").value.toLowerCase());
+    }
+
+    function updateSavedUI() {
+      const badge = document.getElementById("savedCountBadge");
+      if (savedSkus.length > 0) {
+        badge.textContent = String(savedSkus.length);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      const container = document.getElementById("savedItemsContainer");
+      if (!container) return;
+
+      if (savedSkus.length === 0) {
+        container.innerHTML = `
+          <div class="py-16 text-center text-gray-500">
+            <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-red-400 text-2xl">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <p class="font-bold text-gray-900 mb-1">No saved items yet</p>
+            <p class="text-xs text-gray-500">Tap the heart icon on any product to save it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedSkus.map(sku => {
+        const p = CATALOG_SKUS[sku];
+        if (!p) return "";
+        return `
+          <div class="flex items-center justify-between gap-3 bg-gray-50 p-3.5 rounded-2xl border border-gray-200">
+            <div class="flex items-center space-x-3 min-w-0">
+              <img src="${escapeHTML(safeImageURL(p.img))}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/200x200/0b523b/ffffff?text=Zedclick'" class="w-14 h-14 object-cover rounded-xl shrink-0" />
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-gray-900 truncate">${escapeHTML(p.name)}</h4>
+                <span class="text-xs font-extrabold text-brandDark mt-1 inline-block">${formatZMW(p.price)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="addToCart('${sku}'); toggleSavedDrawer(false); toggleCart(true);"
+                class="px-3 py-1.5 rounded-xl bg-brandDark text-white text-xs font-bold cursor-pointer">
+                + Cart
+              </button>
+              <button onclick="toggleSaveItem('${sku}')" class="text-gray-400 hover:text-red-500 p-1.5 cursor-pointer">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById("searchInput");
+      input.value = term;
+      searchProducts();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function render(filter = activeCategory, query = "") {
+      const grid = document.getElementById("productGrid");
+      const sortBy = document.getElementById("sortSelect") ? document.getElementById("sortSelect").value : "featured";
+      const cleanQuery = String(query || "").trim().toLowerCase();
+
+      let filtered = STORE_SKUS
+        .map(sku => ({ sku, ...CATALOG_SKUS[sku] }))
+        .filter(p =>
+          (filter === "all" || p.cat === filter) &&
+          (!cleanQuery || p.name.toLowerCase().includes(cleanQuery) || p.cat.toLowerCase().includes(cleanQuery) || p.desc.toLowerCase().includes(cleanQuery))
+        );
+
+      if (sortBy === "price-low") {
+        filtered = [...filtered].sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-high") {
+        filtered = [...filtered].sort((a, b) => b.price - a.price);
+      } else if (sortBy === "discount") {
+        filtered = [...filtered].sort((a, b) => ((b.old - b.price) / b.old) - ((a.old - a.price) / a.old));
+      }
+
+      document.getElementById("productCountLabel").textContent = `${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-gray-200 rounded-2xl p-10 text-center">
+            <p class="font-bold text-gray-900">No products found matching your search</p>
+            <p class="text-xs text-gray-500 mt-1 mb-4">Need a specific game, movie, or past paper? Request it or message us on WhatsApp: 0773589265</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="resetFilters()" class="bg-brandDark text-white text-xs font-bold px-5 py-2.5 rounded-full cursor-pointer">Show All Products</button>
+              <button onclick="openRequestModal()" class="bg-brandYellow text-gray-900 text-xs font-bold px-5 py-2.5 rounded-full cursor-pointer">Request This File</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const discountPct = Math.max(5, Math.round(((p.old - p.price) / p.old) * 100));
+        const isSaved = savedSkus.includes(p.sku);
+
+        return `
+          <div class="card-hover bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl flex flex-col justify-between group">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-gray-100">
+                <img src="${escapeHTML(safeImageURL(p.img))}" alt="${escapeHTML(p.name)}" loading="lazy" onclick="openQuickView('${p.sku}')"
+                     onerror="this.src='https://placehold.co/600x400/0b523b/ffffff?text=Zedclick+Digital'"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300 cursor-pointer" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-brandYellow text-gray-900 shadow-sm pointer-events-none">
+                  -${discountPct}% OFF
+                </span>
+                <button type="button" onclick="toggleSaveItem('${p.sku}')" aria-label="Save item"
+                  class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition cursor-pointer ${isSaved ? 'text-red-500' : 'text-gray-600'}">
+                  <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+                </button>
+                <span onclick="openQuickView('${p.sku}')" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-black/75 text-white opacity-0 group-hover:opacity-100 transition cursor-pointer">
+                  Quick View
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-brandDark">${escapeHTML(p.cat)}</span>
+                  <span class="text-[10px] font-semibold text-gray-400">${escapeHTML(p.meta)}</span>
+                </div>
+                <h3 onclick="openQuickView('${p.sku}')" class="font-bold text-gray-900 text-sm sm:text-base mt-1 line-clamp-2 min-h-[42px] cursor-pointer hover:text-brandDark transition">
+                  ${escapeHTML(p.name)}
+                </h3>
+                <div class="mt-2.5 flex items-baseline gap-2">
+                  <span class="font-display text-lg font-extrabold text-brandDark">${formatZMW(p.price)}</span>
+                  <span class="text-xs text-gray-400 line-through">${formatZMW(p.old)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 grid grid-cols-2 gap-2">
+              <button type="button" onclick="addToCart('${p.sku}')"
+                class="bg-gray-100 hover:bg-gray-200 text-gray-900 text-xs font-bold py-2.5 px-2 rounded-xl transition cursor-pointer">
+                Add To Cart
+              </button>
+              <button type="button" onclick="checkoutBySku('${p.sku}')"
+                class="bg-brandDark hover:bg-brandDeep text-white text-xs font-bold py-2.5 px-2 rounded-xl transition cursor-pointer">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterCat(c, el) {
+      activeCategory = c;
+      document.querySelectorAll(".cat").forEach(x => {
+        x.className = "cat shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 transition cursor-pointer";
+      });
+      if (el) {
+        el.className = "cat active shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-brandDark text-white shadow-sm transition cursor-pointer";
+      }
+      render(c, document.getElementById("searchInput").value.toLowerCase());
+    }
+
+    function searchProducts() {
+      render(activeCategory, document.getElementById("searchInput").value.toLowerCase());
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      if (document.getElementById("sortSelect")) document.getElementById("sortSelect").value = "featured";
+      const allBtn = document.querySelector("#cats .cat");
+      filterCat("all", allBtn);
+    }
+
+    function openQuickView(sku) {
+      const p = CATALOG_SKUS[sku];
+      if (!p) return;
+      document.getElementById("qvImage").src = safeImageURL(p.img);
+      document.getElementById("qvCategory").textContent = p.cat;
+      document.getElementById("qvMeta").textContent = p.meta;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvDesc").textContent = p.desc;
+      document.getElementById("qvPrice").textContent = formatZMW(p.price);
+      document.getElementById("qvOldPrice").textContent = formatZMW(p.old);
+
+      document.getElementById("qvAddBtn").onclick = () => {
+        addToCart(sku);
+        closeQuickView();
+      };
+      document.getElementById("qvBuyBtn").onclick = () => {
+        closeQuickView();
+        checkoutBySku(sku);
+      };
+
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openRequestModal() {
+      const modal = document.getElementById("requestModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeRequestModal() {
+      const modal = document.getElementById("requestModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitCustomRequest(e) {
+      e.preventDefault();
+      if (!checkRateLimit(2000)) return;
+      const title = document.getElementById("reqTitle").value.trim().slice(0, 120);
+      const cat = document.getElementById("reqCat").value;
+      if (!title) return;
+      const msg = `Hello Zedclick! I would like to request a file:\n• Item: ${title}\n• Category: ${cat}`;
+      closeRequestModal();
+      window.open(`https://wa.me/260773589265?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faqBody${idx}`);
+      const icon = document.getElementById(`faqIcon${idx}`);
+      body.classList.toggle("hidden");
+      icon.classList.toggle("rotate-180");
+    }
+
+    function addToCart(sku) {
+      const item = CATALOG_SKUS[sku];
+      if (!item) return;
+      const existing = cart.find(c => c.sku === sku);
+      if (existing) {
+        existing.qty = Math.min(20, existing.qty + 1);
+      } else {
+        cart.push({ sku, qty: 1 });
+      }
+      saveState();
+      updateCart();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].qty = Math.min(20, cart[index].qty);
+      }
+      saveState();
+      updateCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveState();
+      updateCart();
+    }
+
+    function computeCartTotals() {
+      let count = 0;
+      let totalZMW = 0;
+      const parts = [];
+      for (const entry of cart) {
+        const p = CATALOG_SKUS[entry.sku];
+        if (!p) continue;
+        count += entry.qty;
+        totalZMW += p.price * entry.qty;
+        parts.push(`${p.name}${entry.qty > 1 ? ` (x${entry.qty})` : ""}`);
+      }
+      return { count, totalZMW, summary: parts.join(" + ") };
+    }
+
+    function updateCart() {
+      const { count, totalZMW } = computeCartTotals();
+
+      document.getElementById("cartCount").textContent = String(count);
+      document.getElementById("cartTotalHeader").textContent = formatZMW(totalZMW);
+      document.getElementById("cartTotal").textContent = formatZMW(totalZMW);
+
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="py-16 text-center text-gray-500">
+            <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-gray-400 text-2xl">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <p class="font-bold text-gray-900 mb-1">Cart is empty</p>
+            <p class="text-xs text-gray-500 mb-6">Add games, past papers, ebooks, or software to get started.</p>
+            <button onclick="toggleCart(false)" class="bg-brandDark hover:bg-brandDeep text-white text-sm font-bold px-6 py-3 rounded-full transition cursor-pointer">
+              Browse Store
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = cart.map((entry, idx) => {
+        const item = CATALOG_SKUS[entry.sku];
+        if (!item) return "";
+        return `
+          <div class="flex items-center justify-between gap-3 bg-gray-50 p-3.5 rounded-2xl border border-gray-200">
+            <div class="flex items-center space-x-3 min-w-0">
+              <img src="${escapeHTML(safeImageURL(item.img))}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/200x200/0b523b/ffffff?text=Zedclick'" class="w-14 h-14 object-cover rounded-xl shrink-0" />
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-gray-900 truncate">${escapeHTML(item.name)}</h4>
+                <span class="text-xs font-extrabold text-brandDark mt-1 inline-block">${formatZMW(item.price)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 font-bold cursor-pointer">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${entry.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-100 font-bold cursor-pointer">+</button>
+              <button onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-gray-400 hover:text-red-500 p-1.5 cursor-pointer">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCart() {
+      const { totalZMW, summary } = computeCartTotals();
+      if (totalZMW <= 0 || !summary) {
+        showToast("Cart is empty", true);
+        return;
+      }
+      const itemsCopy = cart.map(c => ({ sku: c.sku, qty: c.qty }));
+      toggleCart(false);
+      openCheckoutModal(totalZMW, summary, itemsCopy, false);
+    }
+
+    function updatePaperPreview() {
+      const g = document.getElementById("grade").value;
+      const s = document.getElementById("subject").value;
+      const y = document.getElementById("year").value;
+      document.getElementById("paperPreviewTitle").textContent = `${g} ${s} ${y} Papers`;
+      document.getElementById("paperPriceDisplay").textContent = formatZMW(10);
+      document.getElementById("paperFindBtnText").textContent = `Find & Download - ${formatZMW(10)}`;
+    }
+
+    function findPapers() {
+      const g = document.getElementById("grade").value;
+      const s = document.getElementById("subject").value;
+      const y = document.getElementById("year").value;
+      const label = `${g} ${s} ${y} Papers`;
+      document.getElementById("paperResult").textContent = `Found: ${label} Ready!`;
+      openCheckoutModal(10, label, [{ sku: "ecz-single-paper", qty: 1 }], false);
+    }
+
+    function updateCvPrice() {
+      const sku = document.getElementById("cvPackage").value;
+      const pkg = CATALOG_SKUS[sku] || CATALOG_SKUS["cv-pro"];
+      document.getElementById("cvOrderBtnText").textContent = `Order ${pkg.name.replace(" (24hr Service)", "")} - Pay ${formatZMW(pkg.price)}`;
+    }
+
+    function submitCvOrder(e) {
+      e.preventDefault();
+      if (!checkRateLimit(2000)) return;
+      const name = document.getElementById("cvName").value.trim().slice(0, 80);
+      const rawPhone = document.getElementById("cvPhone").value.trim();
+      const role = document.getElementById("cvRole").value.trim().slice(0, 80);
+      const details = document.getElementById("cvDetails").value.trim().slice(0, 400);
+      const sku = document.getElementById("cvPackage").value;
+      const pkg = CATALOG_SKUS[sku];
+
+      const validPhone = normalizeZambiaPhone(rawPhone);
+      if (!validPhone) {
+        showToast("Enter a valid Zambian number (e.g. 0977123456)", true);
+        return;
+      }
+      if (!pkg || !name || !role) return;
+
+      document.getElementById("phoneNum").value = validPhone;
+      extraNotes = ` | Name: ${name} | Role: ${role}${details ? ` | Info: ${details}` : ""}`;
+      openCheckoutModal(pkg.price, `${pkg.name} (${name} - ${role})`, [{ sku, qty: 1 }], true);
+    }
+
+    function checkoutBySku(sku) {
+      const item = CATALOG_SKUS[sku];
+      if (!item) return;
+      openCheckoutModal(item.price, item.name, [{ sku, qty: 1 }], false);
+    }
+
+    function openCheckoutModal(price, itemSummary, itemsList, preserveNotes = false) {
+      if (!preserveNotes) extraNotes = "";
+      currentOrderTotal = Number(price) || 0;
+      currentOrderSummary = String(itemSummary || "");
+      currentOrderItems = Array.isArray(itemsList) ? itemsList : [];
+      document.getElementById("checkoutItem").textContent = currentOrderSummary;
+      document.getElementById("checkoutAmountDisplay").textContent = formatZMW(currentOrderTotal);
+      document.getElementById("payResult").innerHTML = "";
+      setPay(currentPay);
+
+      const modal = document.getElementById("payModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function getActiveMerchantNumber() {
+      return currentPay === "momo" ? "0967443353" : "0773589265";
+    }
+
+    function setPay(m) {
+      currentPay = m === "airtel" ? "airtel" : "momo";
+      const btnMoMo = document.getElementById("btnMoMo");
+      const btnAirtel = document.getElementById("btnAirtel");
+
+      btnMoMo.className = "py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-bold text-xs cursor-pointer transition";
+      btnAirtel.className = "py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-bold text-xs cursor-pointer transition";
+
+      const activeBtn = currentPay === "momo" ? btnMoMo : btnAirtel;
+      activeBtn.className = "py-2.5 px-3 rounded-xl border-2 border-brandDark bg-emerald-50 text-brandDark font-bold text-xs cursor-pointer transition";
+
+      const merchantNumber = getActiveMerchantNumber();
+      const netName = currentPay === "momo" ? "MTN" : "Airtel";
+
+      document.getElementById("merchantNumberDisplay").textContent = merchantNumber;
+      document.getElementById("merchantLabelDisplay").textContent = `- Zedclick Store (${netName})`;
+
+      document.getElementById("pinInfo").innerHTML = `
+        <div>1. Dial <strong class="text-sm font-extrabold">*115#</strong> on ${escapeHTML(netName)}</div>
+        <div>2. Send <strong>${escapeHTML(formatZMW(currentOrderTotal))}</strong> to <strong>${escapeHTML(merchantNumber)}</strong> &amp; enter PIN to approve</div>
+        <div>3. Come back and click Confirm</div>
+        <a href="tel:*115%23" class="mt-2 inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-brandYellow hover:bg-yellow-400 text-gray-900 font-extrabold text-xs transition">
+          <i class="fa-solid fa-phone"></i> Tap to Dial *115#
+        </a>
+      `;
+    }
+
+    async function confirmPay() {
+      if (!checkRateLimit(2500)) return;
+      const rawPhone = document.getElementById("phoneNum").value.trim();
+      const validPhone = normalizeZambiaPhone(rawPhone);
+
+      if (!validPhone) {
+        showToast("Please enter a valid 10-digit Zambian MoMo number (e.g. 0967443353)", true);
+        document.getElementById("phoneNum").focus();
+        return;
+      }
+
+      const btn = document.getElementById("confirmPayBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying Order...";
+
+      let orderRef = generateLocalFallbackRef();
+      let signatureNote = "";
+      let verifiedBackend = false;
+
+      if (API_BASE_URL && currentOrderItems.length > 0) {
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/orders`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: currentOrderItems,
+              phone: validPhone,
+              network: currentPay,
+              notes: extraNotes
+            })
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data && data.orderId) {
+              orderRef = data.orderId;
+              signatureNote = data.signature ? ` | Sig: ${String(data.signature).slice(0, 12)}` : "";
+              verifiedBackend = true;
+            }
+          }
+        } catch (_) {
+          // Fallback to offline reference if backend server is not running
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "I Have Paid - Confirm";
+
+      const merchantNumber = getActiveMerchantNumber();
+      const waMsg = `Ref: ${orderRef}${signatureNote} | I paid K${currentOrderTotal} via *115# (${currentPay.toUpperCase()}) to ${merchantNumber} from ${validPhone} for ${currentOrderSummary}${extraNotes}`;
+
+      document.getElementById("payResult").innerHTML = `
+        <div class="bg-emerald-50 border border-brandDark/30 rounded-2xl p-4 text-left space-y-3">
+          <div class="text-brandDark font-extrabold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            Order Logged (${escapeHTML(orderRef)})${verifiedBackend ? " [Server Signed]" : ""}! Confirm on WhatsApp: ${escapeHTML(validPhone)}
+          </div>
+          <p class="text-[11px] text-gray-600">Our team verifies your *115# transaction against reference <strong class="font-mono">${escapeHTML(orderRef)}</strong> before releasing download links.</p>
+          <a href="https://wa.me/260773589265?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer"
+            class="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition">
+            <i class="fa-brands fa-whatsapp text-base"></i> Send Receipt &amp; Get Download on WhatsApp
+          </a>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("payModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function copyMerchantNumber() {
+      const numberToCopy = getActiveMerchantNumber();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(numberToCopy).catch(() => {});
+      }
+      showToast(`Copied ${numberToCopy} to clipboard`);
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold transition-all transform translate-y-2 opacity-0 ${
+        isError ? "bg-red-600 border-red-700 text-white" : "bg-gray-900 border-gray-700 text-white"
+      }`;
+
+      const dot = document.createElement("span");
+      dot.className = `w-2 h-2 rounded-full shrink-0 ${isError ? "bg-white" : "bg-brandGreen"}`;
+
+      const text = document.createElement("span");
+      text.textContent = String(message);
+
+      toast.appendChild(dot);
+      toast.appendChild(text);
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 250);
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
