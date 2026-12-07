@@ -1,0 +1,238 @@
+{
+  "gta5-pc": {
+    "name": "GTA 5 - PC Full Game",
+    "url": ""
+  },
+  "fifa26-pc": {
+    "name": "FIFA 26 - PC Game",
+    "url": ""
+  },
+  "cod-blackops": {
+    "name": "Call of Duty: Black Ops - PC Full Game",
+    "url": ""
+  },
+  "mortal-kombat": {
+    "name": "Mortal Kombat - PC Full Game",
+    "url": ""
+  },
+  "gta6-pc": {
+    "name": "Grand Theft Auto VI (GTA 6) - Pre-Order / PC Pack",
+    "url": ""
+  },
+  "g12-maths-papers": {
+    "name": "Grade 12 Maths Past Papers 2015-2024",
+    "url": ""
+  },
+  "g12-bio-papers": {
+    "name": "Grade 12 Biology Papers + Answers",
+    "url": ""
+  },
+  "ebook-money-online": {
+    "name": "How To Make Money Online - Ultimate Beginners Guide",
+    "url": ""
+  },
+  "ebook-billionaire-secret": {
+    "name": "The Billionaires Secret - Herbert Tabin",
+    "url": ""
+  },
+  "ebook-path-wealth": {
+    "name": "How To Become A Billionaire - Path To Wealth",
+    "url": ""
+  },
+  "ebook-love-secrets": {
+    "name": "True Love & Relationship Secrets Ebook",
+    "url": ""
+  },
+  "ebook-weight-loss": {
+    "name": "How To Lose Weight Fast And Safely Ebook",
+    "url": ""
+  },
+  "biz-plan-zm": {
+    "name": "Business Plan Template - Zambia",
+    "url": ""
+  },
+  "movies-action-20": {
+    "name": "Action Blockbusters Mega Movie Pack (20 HD Movies)",
+    "url": ""
+  },
+  "movies-animated-9": {
+    "name": "Animated & Fantasy Movies Pack (9 HD Movies)",
+    "url": ""
+  },
+  "movies-nollywood": {
+    "name": "Trending Nollywood / Nigerian Movies Pack",
+    "url": ""
+  },
+  "movies-zambian": {
+    "name": "Zambian Cinema Pack (6 Featured Films)",
+    "url": ""
+  },
+  "movies-nh-50": {
+    "name": "Nollywood & Hollywood Movies Pack (50 Movies)",
+    "url": ""
+  },
+  "sw-office2024": {
+    "name": "Microsoft Office 2024 + Windows 11 Pro",
+    "url": ""
+  },
+  "sw-capcut-canva": {
+    "name": "CapCut Pro + Canva Pro - 1 Year",
+    "url": ""
+  },
+  "course-forex": {
+    "name": "Learn Forex Trading Course - Beginner to Pro",
+    "url": ""
+  },
+  "course-photoshop": {
+    "name": "Learn Graphic Design with Photoshop",
+    "url": ""
+  },
+  "g9-science-papers": {
+    "name": "Grade 9 Science Papers",
+    "url": ""
+  },
+  "rdr2-pc": {
+    "name": "Red Dead Redemption 2 - PC Full Game",
+    "url": ""
+  },
+  "efootball-pes-pc": {
+    "name": "eFootball / PES PC Edition + Latest Patch",
+    "url": ""
+  },
+  "g12-chem-phys-papers": {
+    "name": "Grade 12 Chemistry & Physics Past Papers (2015-2024)",
+    "url": ""
+  },
+  "g7-all-papers": {
+    "name": "Grade 7 All-Subjects Past Papers Bundle",
+    "url": ""
+  },
+  "ebook-zm-hustle": {
+    "name": "Zambia Side Hustle & Agribusiness Startup Guide",
+    "url": ""
+  },
+  "movies-action-thriller-15": {
+    "name": "High-Octane Action & Thriller Series Pack (15 HD Titles)",
+    "url": ""
+  },
+  "sw-adobe-ps-pr": {
+    "name": "Adobe Photoshop & Premiere Pro Bundle (Windows)",
+    "url": ""
+  },
+  "course-excel-data": {
+    "name": "Practical Excel & Data Analysis Mastery Course",
+    "url": ""
+  },
+  "cyberpunk-2077-pc": {
+    "name": "Cyberpunk 2077 - PC Full Game",
+    "url": ""
+  },
+  "nfs-unbound-pc": {
+    "name": "Need for Speed Unbound - PC Racing Game",
+    "url": ""
+  },
+  "minecraft-pc-mobile": {
+    "name": "Minecraft PC & Mobile Edition Pack",
+    "url": ""
+  },
+  "god-of-war-pc": {
+    "name": "God of War - PC Action Adventure",
+    "url": ""
+  },
+  "g12-eng-civic-papers": {
+    "name": "Grade 12 English & Civic Education Past Papers",
+    "url": ""
+  },
+  "g12-geo-comm-papers": {
+    "name": "Grade 12 Geography & Commerce Past Papers",
+    "url": ""
+  },
+  "g9-maths-eng-papers": {
+    "name": "Grade 9 Mathematics & English Past Papers",
+    "url": ""
+  },
+  "ebook-budgeting-zmw": {
+    "name": "Smart Personal Budgeting & Saving Ebook",
+    "url": ""
+  },
+  "ebook-speaking-interview": {
+    "name": "Public Speaking & Interview Confidence Guide",
+    "url": ""
+  },
+  "movies-scifi-12": {
+    "name": "Sci-Fi & Space Blockbusters Pack (12 HD Movies)",
+    "url": ""
+  },
+  "movies-comedy-family-15": {
+    "name": "Comedy & Family Weekend Pack (15 HD Movies)",
+    "url": ""
+  },
+  "sw-vlc-winrar-pdf": {
+    "name": "VLC Media Player Pro + WinRAR + PDF Reader Pack",
+    "url": ""
+  },
+  "sw-antivirus-optimizer": {
+    "name": "Antivirus & PC Performance Optimizer Suite",
+    "url": ""
+  },
+  "course-social-media": {
+    "name": "Social Media Marketing & Content Creation Course",
+    "url": ""
+  },
+  "course-web-html-css": {
+    "name": "Web Design & HTML/CSS Crash Course",
+    "url": ""
+  },
+  "course-customer-sales": {
+    "name": "Customer Service & Sales Mastery Training",
+    "url": ""
+  },
+  "course-freelancing": {
+    "name": "Freelancing & Remote Work Starter Course",
+    "url": ""
+  },
+  "bundle-g12-all": {
+    "name": "All Grade 12 Past Papers Mega Bundle (8 Subjects)",
+    "url": ""
+  },
+  "bundle-gta5-fifa26": {
+    "name": "GTA 5 + FIFA 26 PC Combo",
+    "url": ""
+  },
+  "bundle-creator-pro": {
+    "name": "Office 2024 + CapCut Pro + Canva Pro Bundle",
+    "url": ""
+  },
+  "ecz-single-paper": {
+    "name": "ECZ Past Paper PDF + Marking Scheme",
+    "url": ""
+  },
+  "cv-pro": {
+    "name": "Professional CV (24hr Service)",
+    "url": ""
+  },
+  "letter-app": {
+    "name": "Application Letter (24hr Service)",
+    "url": ""
+  },
+  "letter-resign": {
+    "name": "Resignation Letter (24hr Service)",
+    "url": ""
+  },
+  "cv-bundle": {
+    "name": "CV + Application Letter (24hr Service)",
+    "url": ""
+  },
+  "web-starter": {
+    "name": "Starter Website Package",
+    "url": ""
+  },
+  "web-business": {
+    "name": "Business Website Package",
+    "url": ""
+  },
+  "web-ecommerce": {
+    "name": "E-commerce Website Package",
+    "url": ""
+  }
+}
